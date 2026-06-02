@@ -1,0 +1,13 @@
+# internal working material (handover notes, knowledge dump)
+nogit/
+
+# generated / scratch
+out/
+
+# python caches
+__pycache__/
+*.pyc
+
+# editor backups
+*~
+*.bak

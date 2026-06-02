@@ -1,0 +1,25 @@
+PEG minifilter (Query)
+
+      # Mini-DSL: Spaltenfilter, z.B.
+      #   name = "bob" AND qty > 2
+      #   status != "closed" OR prio >= 3
+
+      Query    <- OrExpr WS EOF ;
+
+      OrExpr   <- AndExpr (WS OrOp WS AndExpr)* ;
+      AndExpr  <- Compare (WS AndOp WS Compare)* ;
+      Compare  <- Ident WS CompOp WS Value ;
+
+leaf: OrOp    <- "OR" ;
+leaf: AndOp   <- "AND" ;
+leaf: CompOp  <- "=" / "!=" / "<=" / ">=" / "<" / ">" ;
+
+      Ident    <- <alpha> (<alnum> / '_')* ;
+      Value    <- String / Number ;
+      String   <- '"' (!'"' .)* '"' ;
+      Number   <- <ddigit>+ ;
+
+void: WS       <- <space>* ;
+      EOF      <- !. ;
+
+END;
